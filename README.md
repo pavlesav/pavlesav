@@ -17,6 +17,17 @@ Cross-lingual question answering over 3.4 million speeches from 29 European parl
 - FastAPI backend, Streamlit frontend, Docker Compose; no LangChain or LlamaIndex, every stage written directly against the model and database APIs
 - On a 100-topic golden set, reranking lifts precision@10 from 0.69 to 0.79; LLM-judged answers score 4.6/5 for groundedness, and all 22 out-of-corpus questions were declined
 
+### parlaguard
+[github.com/pavlesav/parlaguard](https://github.com/pavlesav/parlaguard) · [write-up](https://pavlesav.github.io/parlaguard/) · [demo](https://huggingface.co/spaces/PavleSav/parlaguard-demo) · [model](https://huggingface.co/PavleSav/parlaguard-mmbert-small-v3)
+
+Do prompt-injection guards understand Balkan parliaments? A benchmark of 8 open guards, a rules baseline and an LLM judge on Croatian, Serbian and Bosnian parliamentary records with planted attacks, plus a small guard of my own, tested inside Ask Parliament.
+
+- 32,321 test items, where each attack is paired with a look-alike that uses the same wording but addresses a person instead of the model
+- Writing the same text in Cyrillic instead of Latin takes one guard's false-positive rate from 0% to 22%
+- My fine-tuned mmBERT-small matches the best open guard's 94% recall on unseen attack templates and flags 5% of the look-alikes against 26%; on English attacks written by other people it catches only 46%
+- Three near-perfect versions each turned out to rely on a hidden shortcut, found with targeted probes
+- Inside the assistant, cutting only the flagged sentences kept answers at the unguarded level, while blocking whole documents lost the answer about 70% of the time
+
 ### Football Computer Vision
 [github.com/pavlesav/football-computer-vision](https://github.com/pavlesav/football-computer-vision)
 
