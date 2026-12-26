@@ -36,7 +36,7 @@ Turns full-match broadcast video from Montenegro's first league, which no commer
 - Fine-tuned YOLOv8 detection (mAP50 0.94 on held-out matches) with BoT-SORT tracking, PnLCalib camera calibration, and a pitch-space Kalman filter for the ball
 - Rule-based event detection exported in StatsBomb format; goals read from the broadcast scoreboard with OCR
 - Players identified by reading shirt numbers with a vision-language model (Qwen2-VL) and linking track fragments with OSNet re-identification
-- Across 7 full matches, possession is within 4 percentage points of SofaScore and the final score matched on all 7
+- Across 7 full matches, possession is off from SofaScore by 4.1 percentage points on average, and the final score matched on all 7
 
 ### Parliamentary debates NLP pipeline (MSc thesis)
 [github.com/pavlesav/master-thesis](https://github.com/pavlesav/master-thesis)
